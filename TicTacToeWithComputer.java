@@ -1,6 +1,6 @@
 public class TicTacToeWithComputer {
     public static void main(String[] args) {
-        java.util.Scanner sc = new java.util.Scanner(System.in);
+        java.util.Scanner input = new java.util.Scanner(System.in);
         char[][] board = {
             {' ', ' ', ' '},
             {' ', ' ', ' '},
@@ -8,7 +8,7 @@ public class TicTacToeWithComputer {
         };
         java.util.Random rand = new java.util.Random();
 
-        boolean playerTurn = true; // player 'X' starts
+        boolean playerTurn = true;
         while (true) {
             printBoard(board);
             if (playerTurn) {
@@ -16,10 +16,10 @@ public class TicTacToeWithComputer {
                 int r = -1, c = -1;
                 while (true) {
                     System.out.print("Enter a row (0,1 or 2): ");
-                    if (!sc.hasNextInt()) { sc.next(); continue; }
-                    r = sc.nextInt();
+                    if (!input.hasNextInt()) { input.next(); continue; }
+                    r = input.nextInt();
                     System.out.print("Enter a column (0,1 or 2): ");
-                    if (!sc.hasNextInt()) { sc.next(); continue; }
+                    if (!input.hasNextInt()) { input.next(); continue; }
                     c = sc.nextInt();
                     if (r < 0 || r > 2 || c < 0 || c > 2) {
                         System.out.println("Invalid position. Try again.");
@@ -38,7 +38,6 @@ public class TicTacToeWithComputer {
                     break;
                 }
             } else {
-                // computer move (random)
                 System.out.println("Computer's turn");
                 int r, c;
                 int tries = 0;
@@ -46,8 +45,7 @@ public class TicTacToeWithComputer {
                     r = rand.nextInt(3);
                     c = rand.nextInt(3);
                     tries++;
-                } while (board[r][c] != ' ' && tries < 100);
-                // fallback linear find if random fails
+                } while (board[r][c] != ' ' && tries < 100)
                 if (board[r][c] != ' ') {
                     outer:
                     for (int i = 0; i < 3; i++)
